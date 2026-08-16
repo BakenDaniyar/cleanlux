@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Clean Lux — уборка квартир, домов и офисов в Астане</title>
+<meta name="description" content="Профессиональная уборка и химчистка в Астане: квартиры, дома, офисы, уборка после ремонта. Рейтинг 5.0 на 2ГИС · 22 отзыва. Свой инвентарь, фотоотчёт, гарантия результата.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317A463'/%3E%3Cpath d='M32 13 L36.2 27.8 L51 32 L36.2 36.2 L32 51 L27.8 36.2 L13 32 L27.8 27.8 Z' fill='white'/%3E%3Ccircle cx='47' cy='16' r='2.3' fill='white'/%3E%3C/svg%3E">
+
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --porcelain:#F5F7F5;
+  --porcelain-2:#EBF0EC;
+  --ink:#10231F;
+  --ink-soft:#33473F;
+  --ink-mute:#5B6B64;
+  --emerald:#1FA463;
+  --emerald-deep:#137A48;
+  --emerald-bright:#25C982;
+  --sapphire:#2566B8;
+  --sapphire-deep:#1C4E92;
+  --champagne:#C9A15A;
+  --mist:#DEE6E0;
+  --white:#FFFFFF;
+  --shadow-sm: 0 2px 10px rgba(16,35,31,.06);
+  --shadow-md: 0 12px 30px rgba(16,35,31,.10);
+  --shadow-lg: 0 24px 60px rgba(16,35,31,.16);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-display:'Unbounded', sans-serif;
+  --font-body:'Manrope', sans-serif;
+  --font-mono:'Space Mono', monospace;
+  --container: 1240px;
+  --ease: cubic-bezier(.16,.84,.44,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--porcelain);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  max-width:100vw;
+}
+h1,h2,h3,h4,p,a,span,button,li,label{overflow-wrap:break-word;word-break:break-word;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.15;letter-spacing:-0.01em;}
+p{margin:0;}
+.container{max-width:var(--container);margin:0 auto;padding:0 28px;}
+section{position:relative;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* utility */
+.eyebrow{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--emerald-deep);font-weight:700;
+  line-height:1.6;
+}
+.eyebrow::before{content:"";display:inline-block;vertical-align:middle;margin-right:8px;margin-bottom:2px;width:7px;height:7px;border-radius:50%;background:var(--emerald-bright);box-shadow:0 0 0 4px rgba(37,201,130,.18);}
+.section-head{max-width:640px;margin-bottom:48px;}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-top:14px;font-weight:600;}
+.section-head p{margin-top:14px;color:var(--ink-mute);font-size:1.02rem;line-height:1.65;}
+.section-pad{padding:96px 0;}
+@media(max-width:720px){.section-pad{padding:64px 0;}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 28px;border-radius:100px;font-weight:700;font-size:.95rem;
+  border:1.5px solid transparent;transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, border-color .3s, color .3s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--ink);color:var(--white);box-shadow:var(--shadow-sm);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);background:var(--emerald-deep);}
+.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(16,35,31,.16);}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-3px);}
+.btn-wa{background:var(--white);color:var(--emerald-deep);border-color:rgba(31,164,99,.3);}
+.btn-wa:hover{background:var(--emerald-deep);color:var(--white);border-color:var(--emerald-deep);transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.btn-sm{padding:11px 20px;font-size:.82rem;}
+.btn svg{width:18px;height:18px;flex:none;}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+.reveal-scale{opacity:0;transform:scale(.94);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal-scale.in-view{opacity:1;transform:scale(1);}
+.d1{transition-delay:.08s;} .d2{transition-delay:.16s;} .d3{transition-delay:.24s;} .d4{transition-delay:.32s;} .d5{transition-delay:.4s;} .d6{transition-delay:.48s;}
+
+/* ============================= NAV ============================= */
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;
+  transition:background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+}
+.site-nav.scrolled{
+  background:rgba(245,247,245,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(16,35,31,.07);padding:12px 0;
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;flex:none;}
+.brand .mark{width:38px;height:38px;flex:none;}
+.brand .lux{color:var(--emerald-deep);}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:.92rem;font-weight:600;color:var(--ink-soft);}
+.nav-links a{position:relative;padding:4px 0;}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--emerald);transition:right .35s var(--ease);}
+.nav-links a:hover::after{right:0;}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.nav-phone{font-family:var(--font-mono);font-weight:700;font-size:.9rem;color:var(--ink);}
+.nav-burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(16,35,31,.15);background:var(--white);align-items:center;justify-content:center;flex:none;}
+.nav-burger span, .nav-burger span::before, .nav-burger span::after{content:"";display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:transform .3s, opacity .3s;}
+.nav-burger span::before{position:absolute;top:-6px;}
+.nav-burger span::after{position:absolute;top:6px;}
+.nav-burger.active span{background:transparent;}
+.nav-burger.active span::before{transform:rotate(45deg);top:0;}
+.nav-burger.active span::after{transform:rotate(-45deg);top:0;}
+
+.mobile-panel{
+  position:fixed;inset:0;background:var(--ink);color:var(--white);z-index:99;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;
+  padding:40px;transform:translateY(-100%);transition:transform .5s var(--ease);
+}
+.mobile-panel.open{transform:translateY(0);}
+.mobile-panel a{font-family:var(--font-display);font-size:1rem;font-weight:600;}
+.mobile-panel .mp-cta{margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;}
+
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-phone{display:none;}
+  .nav-burger{display:flex;}
+}
+@media(max-width:600px){
+  .nav-right{gap:10px;}
+  .nav-right .btn-primary.btn-sm{display:none;}
+}
+
+/* ============================= HERO ============================= */
+.hero{padding:150px 0 90px;overflow:hidden;position:relative;}
+.hero-bg-dot{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(16,35,31,.055) 1.4px, transparent 1.4px);
+  background-size:26px 26px; mask-image:radial-gradient(ellipse 80% 60% at 70% 20%, black 40%, transparent 80%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;}
+.hero-copy h1{font-size:clamp(2.5rem,4.6vw,4.1rem);font-weight:700;color:var(--ink);}
+.hero-copy h1 em{font-style:normal;color:var(--emerald-deep);position:relative;}
+.hero-copy .eyebrow{margin-bottom:18px;}
+.hero-copy p.lead{margin-top:22px;font-size:1.14rem;line-height:1.65;color:var(--ink-mute);max-width:520px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+.hero-trust{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.trust-chip{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--mist);padding:9px 16px 9px 10px;border-radius:100px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow-sm);}
+.trust-chip .stars{display:flex;gap:1px;color:var(--champagne);}
+.trust-chip .stars svg{width:14px;height:14px;}
+.hero-avatars{display:flex;align-items:center;font-size:.82rem;color:var(--ink-mute);font-weight:600;gap:10px;}
+
+/* before / after compare */
+.baw-wrap{position:relative;}
+.baw-badge{position:absolute;top:-18px;left:22px;background:var(--ink);color:var(--white);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;padding:9px 16px;border-radius:100px;z-index:5;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;}
+.baw-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald-bright);}
+.baw-compare{position:relative;width:100%;aspect-ratio:4/3.15;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--ink);touch-action:pan-y;}
+.baw-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;}
+.baw-after{z-index:1;}
+.baw-before{z-index:2;clip-path:inset(0 0 0 0);}
+.baw-tag{position:absolute;top:16px;z-index:4;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:7px 13px;border-radius:100px;backdrop-filter:blur(6px);}
+.baw-tag.before{left:16px;background:rgba(16,35,31,.55);color:#fff;}
+.baw-tag.after{right:16px;background:rgba(37,201,130,.88);color:#fff;}
+.baw-handle{position:absolute;top:0;bottom:0;width:0;z-index:6;left:50%;transform:translateX(-50%);cursor:ew-resize;}
+.baw-handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;background:rgba(255,255,255,.9);transform:translateX(-50%);box-shadow:0 0 0 1px rgba(16,35,31,.08);}
+.baw-knob{position:absolute;top:50%;left:50%;width:52px;height:52px;border-radius:50%;background:var(--white);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);gap:2px;}
+.baw-knob svg{width:16px;height:16px;color:var(--ink);}
+.baw-caption{margin-top:16px;text-align:center;font-size:.85rem;color:var(--ink-mute);}
+.baw-float{position:absolute;bottom:-22px;right:-14px;background:var(--white);border-radius:20px;box-shadow:var(--shadow-lg);padding:14px 18px;display:flex;align-items:center;gap:12px;z-index:7;animation:floaty 5s ease-in-out infinite;}
+.baw-float .ficon{width:38px;height:38px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;flex:none;}
+.baw-float .ficon svg{width:18px;height:18px;color:#fff;}
+.baw-float b{display:block;font-size:.95rem;font-family:var(--font-display);}
+.baw-float span{font-size:.74rem;color:var(--ink-mute);}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* sparkles */
+.sparkle{position:absolute;color:var(--champagne);opacity:.85;animation:twinkle 2.6s ease-in-out infinite;pointer-events:none;}
+.sparkle svg{width:100%;height:100%;}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg);}50%{opacity:1;transform:scale(1.08) rotate(12deg);}}
+.s1{top:8%;left:2%;width:22px;height:22px;animation-delay:.1s;color:var(--sapphire);}
+.s2{top:64%;left:-2%;width:14px;height:14px;animation-delay:.9s;}
+.s3{top:20%;right:6%;width:16px;height:16px;animation-delay:1.5s;color:var(--sapphire);}
+.s4{bottom:10%;right:12%;width:20px;height:20px;animation-delay:.5s;}
+.s5{top:44%;left:14%;width:10px;height:10px;animation-delay:2s;}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:60px;}
+  .hero{padding:130px 0 60px;}
+  .baw-float{right:6px;}
+}
+@media(max-width:480px){
+  .hero-copy h1{font-size:2.15rem;}
+  .container{padding:0 20px;}
+}
+
+/* ============================= STATS STRIP ============================= */
+.stats{background:var(--ink);color:var(--white);padding:56px 0;position:relative;overflow:hidden;}
+.stats::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.4px, transparent 1.4px);background-size:24px 24px;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;}
+.stat-item{text-align:left;border-left:1.5px solid rgba(255,255,255,.14);padding-left:22px;}
+.stat-item b{display:block;font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--emerald-bright);}
+.stat-item span{font-size:.86rem;color:rgba(255,255,255,.66);line-height:1.4;display:block;margin-top:6px;}
+@media(max-width:760px){.stats-row{grid-template-columns:repeat(2,1fr);row-gap:32px;}}
+
+/* ============================= SERVICES ============================= */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.svc-card{position:relative;border-radius:var(--radius-md);overflow:hidden;aspect-ratio:.92;box-shadow:var(--shadow-sm);transition:box-shadow .4s var(--ease);}
+.svc-card:hover{box-shadow:var(--shadow-lg);}
+.svc-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.svc-card:hover img{transform:scale(1.08);}
+.svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(16,35,31,0) 30%, rgba(16,35,31,.86) 100%);}
+.svc-body{position:absolute;left:0;right:0;bottom:0;padding:24px;color:#fff;z-index:2;}
+.svc-price{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;color:var(--emerald-bright);background:rgba(16,35,31,.5);display:inline-block;padding:5px 11px;border-radius:100px;margin-bottom:10px;border:1px solid rgba(37,201,130,.4);}
+.svc-body h3{font-size:1.18rem;font-weight:600;margin-bottom:6px;}
+.svc-body p{font-size:.86rem;color:rgba(255,255,255,.82);line-height:1.5;}
+@media(max-width:980px){.svc-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:620px){.svc-grid{grid-template-columns:1fr;}.svc-card{aspect-ratio:1.3;}}
+
+/* ============================= GALLERY (legacy grid, unused) ============================= */
+.gal-note{margin-top:22px;font-size:.86rem;color:var(--ink-mute);display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;}
+.gal-note svg{margin-top:2px;}
+.gal-note svg{width:16px;height:16px;color:var(--sapphire);flex:none;}
+.gal-note a{color:var(--sapphire);font-weight:700;border-bottom:1.5px solid rgba(37,102,184,.35);}
+
+/* ============================= WIDE SERVICE RANGE (object grid) ============================= */
+.obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.obj-card{background:var(--white);border:1px solid var(--mist);border-radius:var(--radius-md);padding:16px;text-align:center;transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;display:flex;flex-direction:column;}
+.obj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent;}
+.obj-photo{border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:4/3;margin-bottom:16px;}
+.obj-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease);}
+.obj-card:hover .obj-photo img{transform:scale(1.06);}
+.obj-card h4{font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:16px;flex:1;}
+.obj-btn{width:100%;}
+@media(max-width:900px){.obj-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.obj-grid{grid-template-columns:1fr;}}
+
+
+.portfolio-wide{
+  width:78vw;
+  max-width:1600px;
+  margin:0 auto;
+}
+
+.pf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+
+.pf-photo{
+  position:relative;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  box-shadow:var(--shadow-md);
+  background:var(--white);
+  aspect-ratio:3/3;
+}
+.pf-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.pf-label{
+  position:absolute;top:14px;z-index:2;
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:700;padding:7px 13px;border-radius:100px;
+  backdrop-filter:blur(6px);color:#fff;
+}
+.pf-label-before{left:14px;background:rgba(16,35,31,.6);}
+.pf-label-after{right:14px;left:auto;background:rgba(37,201,130,.88);}
+
+@media(max-width:900px){
+  .portfolio-wide{width:90vw;}
+  .pf-grid{grid-template-columns:1fr;}
+}
+
+@media(max-width:640px){
+  .portfolio-wide{width:100%;}
+  .pf-grid{
+    display:flex;grid-template-columns:unset;
+    overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;margin:0 -28px;padding:4px 28px 14px;scrollbar-width:none;
+  }
+  .pf-grid::-webkit-scrollbar{display:none;}
+  .pf-item{flex:0 0 78%;scroll-snap-align:center;}
+}
+@media(max-width:480px){
+  .pf-grid{margin:0 -20px;padding:4px 20px 14px;}
+}
+/* ============================= PROCESS ============================= */
+.proc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step;}
+.proc-item{position:relative;padding-top:8px;}
+.proc-item .pnum{font-family:var(--font-mono);font-size:.85rem;color:var(--emerald-deep);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.proc-item .pnum::before{content:"";width:34px;height:1px;background:var(--mist);}
+.proc-item h4{font-size:1.1rem;font-weight:600;margin-bottom:10px;}
+.proc-item p{font-size:.9rem;color:var(--ink-mute);line-height:1.6;}
+.proc-line{position:absolute;top:12px;left:100%;width:24px;height:1px;background:var(--mist);}
+@media(max-width:900px){.proc-row{grid-template-columns:1fr 1fr;row-gap:40px;}}
+@media(max-width:560px){.proc-row{grid-template-columns:1fr;}}
+
+/* ============================= WHY US ============================= */
+.why-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;}
+.why-photo{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:.85;box-shadow:var(--shadow-lg);}
+.why-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.why-photo-badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(16,35,31,.55);backdrop-filter:blur(8px);border-radius:16px;padding:16px 18px;color:#fff;}
+.why-photo-badge b{font-family:var(--font-display);font-size:1.4rem;display:block;}
+.why-photo-badge span{font-size:.78rem;color:rgba(255,255,255,.75);}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;}
+.why-list li{display:flex;gap:14px;align-items:flex-start;}
+.why-ico{width:38px;height:38px;border-radius:11px;background:var(--porcelain-2);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--mist);}
+.why-ico svg{width:18px;height:18px;color:var(--emerald-deep);}
+.why-list h4{font-size:.98rem;font-weight:700;margin-bottom:5px;}
+.why-list p{font-size:.85rem;color:var(--ink-mute);line-height:1.5;}
+@media(max-width:980px){.why-grid{grid-template-columns:1fr;}.why-photo{aspect-ratio:1.7;}}
+@media(max-width:560px){.why-list{grid-template-columns:1fr;}}
+
+/* ============================= PRICING ============================= */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(210px,1fr));gap:18px;}
+.price-card{background:var(--white);border:1px solid var(--mist);border-radius:var(--radius-md);padding:28px 24px;transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent;}
+.price-card h4{font-size:1rem;font-weight:700;margin-bottom:14px;min-height:48px;}
+.price-num{font-family:var(--font-mono);font-size:1.7rem;font-weight:700;color:var(--emerald-deep);}
+.price-num span{font-size:.85rem;color:var(--ink-mute);font-weight:400;}
+.price-card p{margin-top:12px;font-size:.83rem;color:var(--ink-mute);line-height:1.55;}
+.price-foot{margin-top:28px;font-size:.82rem;color:var(--ink-mute);}
+@media(max-width:980px){.price-grid{grid-template-columns:repeat(auto-fit, minmax(180px,1fr));}}
+@media(max-width:560px){.price-grid{grid-template-columns:1fr;}}
+
+/* ============================= ORDER FORM ============================= */
+.order-section{background:var(--ink);color:var(--white);border-radius:40px;margin:0 20px;overflow:hidden;position:relative;}
+@media(max-width:720px){.order-section{margin:0 12px;border-radius:26px;}}
+.order-inner{padding-top:88px;padding-bottom:88px;position:relative;}
+.order-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:flex-start;}
+.order-copy h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:#fff;font-weight:600;margin-top:14px;}
+.order-copy p{margin-top:16px;color:rgba(255,255,255,.68);line-height:1.65;max-width:420px;}
+.order-perks{margin-top:34px;display:flex;flex-direction:column;gap:16px;}
+.order-perks li{display:flex;gap:12px;align-items:center;font-size:.92rem;color:rgba(255,255,255,.86);}
+.order-perks svg{width:18px;height:18px;color:var(--emerald-bright);flex:none;}
+.order-direct{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;}
+
+.order-form{background:var(--white);border-radius:26px;padding:36px;color:var(--ink);box-shadow:var(--shadow-lg);}
+.of-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.of-field{margin-bottom:16px;}
+.of-field label{display:block;font-size:.78rem;font-weight:700;color:var(--ink-mute);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;}
+.of-field input, .of-field select, .of-field textarea{
+  width:100%;border:1.5px solid var(--mist);border-radius:12px;padding:13px 14px;font-family:var(--font-body);
+  font-size:.94rem;color:var(--ink);background:var(--porcelain);transition:border-color .25s, background .25s;
+}
+.of-field input:focus, .of-field select:focus, .of-field textarea:focus{outline:none;border-color:var(--emerald);background:#fff;}
+.of-field textarea{resize:vertical;min-height:80px;}
+.seg{display:flex;gap:8px;flex-wrap:wrap;}
+.seg button{flex:1;min-width:90px;padding:11px 10px;border-radius:11px;border:1.5px solid var(--mist);background:var(--porcelain);font-size:.83rem;font-weight:700;color:var(--ink-soft);transition:all .25s;}
+.seg button.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.of-submit{width:100%;margin-top:6px;padding:17px;border-radius:14px;border:none;background:var(--emerald);color:#fff;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .3s, transform .3s, opacity .3s;}
+.of-submit svg{width:18px;height:18px;flex:none;}
+.of-submit:hover{background:var(--emerald-deep);transform:translateY(-2px);}
+.of-submit:disabled{cursor:not-allowed;transform:none;}
+.of-note{font-size:.76rem;color:var(--ink-mute);text-align:center;margin-top:14px;line-height:1.5;}
+.of-success{display:none;text-align:center;padding:30px 10px;}
+.of-success.show{display:block;}
+.of-success .oc{width:60px;height:60px;border-radius:50%;background:rgba(31,164,99,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.of-success .oc svg{width:28px;height:28px;color:var(--emerald-deep);}
+.of-success h4{font-family:var(--font-display);font-size:1.2rem;margin-bottom:8px;}
+.of-success p{color:var(--ink-mute);font-size:.9rem;}
+.of-consent{display:flex;}
+.consent-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.82rem;line-height:1.5;color:var(--ink-mute);}
+.consent-label input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin-top:1px;
+  border:1.5px solid var(--mist);border-radius:6px;background:var(--porcelain);position:relative;transition:border-color .2s, background .2s;
+}
+.consent-label input[type="checkbox"]:checked{background:var(--emerald);border-color:var(--emerald);}
+.consent-label input[type="checkbox"]:checked::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.consent-label a{color:var(--emerald-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.of-consent.consent-error .consent-label{color:#d64545;}
+.of-consent.consent-error .consent-label input[type="checkbox"]{border-color:#d64545;}
+.of-error-msg{display:none;font-size:.78rem;color:#d64545;margin-top:6px;}
+.of-consent.consent-error .of-error-msg{display:block;}
+.of-formerr{display:none;background:rgba(214,69,69,.08);border:1px solid rgba(214,69,69,.3);color:#b23a3a;font-size:.85rem;padding:12px 14px;border-radius:12px;margin-top:14px;line-height:1.5;}
+.of-formerr.show{display:block;}
+@media(max-width:980px){.order-grid{grid-template-columns:1fr;}.order-inner{padding-top:64px;padding-bottom:64px;}}
+@media(max-width:560px){.of-row{grid-template-columns:1fr;}.order-form{padding:24px;}}
+
+/* ============================= RATING PLATE ============================= */
+.rating-plate{display:flex;align-items:center;justify-content:space-between;gap:40px;background:var(--porcelain-2);border-radius:var(--radius-lg);padding:44px 48px;flex-wrap:wrap;}
+.rp-left{display:flex;align-items:center;gap:26px;}
+.rp-num{font-family:var(--font-display);font-size:3.4rem;font-weight:700;color:var(--ink);line-height:1;}
+.rp-stars{display:flex;gap:3px;color:var(--champagne);margin-top:8px;}
+.rp-stars svg{width:18px;height:18px;}
+.rp-text b{display:block;font-size:1.05rem;}
+.rp-text span{font-size:.85rem;color:var(--ink-mute);}
+@media(max-width:640px){.rating-plate{padding:32px 26px;justify-content:center;text-align:center;}.rp-left{flex-direction:column;}}
+
+/* ============================= FAQ ============================= */
+.faq-list{max-width:780px;}
+.faq-item{border-bottom:1px solid var(--mist);}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;background:none;border:none;text-align:left;font-family:var(--font-display);font-size:1.02rem;font-weight:600;color:var(--ink);}
+.faq-q .plus{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mist);flex:none;position:relative;transition:transform .35s var(--ease), border-color .3s;}
+.faq-q .plus::before, .faq-q .plus::after{content:"";position:absolute;background:var(--ink);top:50%;left:50%;transform:translate(-50%,-50%);}
+.faq-q .plus::before{width:10px;height:1.6px;}
+.faq-q .plus::after{width:1.6px;height:10px;transition:opacity .3s;}
+.faq-item.open .plus{transform:rotate(135deg);border-color:var(--ink);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease);}
+.faq-a-inner{padding:0 4px 24px;color:var(--ink-mute);font-size:.92rem;line-height:1.65;max-width:640px;}
+
+/* ============================= FOOTER ============================= */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.7);padding:72px 0 30px;margin-top:40px;}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;}
+.foot-brand .brand{color:#fff;margin-bottom:14px;}
+.foot-brand p{font-size:.88rem;line-height:1.6;max-width:280px;color:rgba(255,255,255,.55);}
+.foot-social{display:flex;gap:10px;margin-top:20px;}
+.foot-social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;transition:background .3s, border-color .3s;}
+.foot-social a:hover{background:var(--emerald);border-color:var(--emerald);}
+.foot-social svg{width:17px;height:17px;color:#fff;}
+.foot-col h5{color:#fff;font-family:var(--font-display);font-size:.88rem;font-weight:600;margin-bottom:18px;letter-spacing:.02em;}
+.foot-col ul{display:flex;flex-direction:column;gap:12px;font-size:.88rem;}
+.foot-col a:hover{color:#fff;}
+.foot-bottom{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.45);}
+.foot-bottom a{color:rgba(255,255,255,.6);text-decoration:underline;text-underline-offset:2px;}
+.foot-bottom a:hover{color:#fff;}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;row-gap:36px;}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+
+/* ============================= MOBILE STICKY CTA ============================= */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--white);box-shadow:0 -8px 24px rgba(16,35,31,.12);padding:10px 14px;gap:10px;}
+.sticky-cta a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;}
+.sticky-cta a svg{width:16px;height:16px;}
+.sticky-cta .sc-call{background:var(--porcelain-2);color:var(--ink);}
+.sticky-cta .sc-wa{background:#fff;color:var(--emerald-deep);border:1.5px solid var(--emerald);}
+.sticky-cta .sc-order{background:var(--ink);color:#fff;}
+@media(max-width:760px){.sticky-cta{display:flex;} body{padding-bottom:70px;}}
+</style>
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<header class="site-nav" id="siteNav">
+  <div class="container nav-row">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="mg" x1="4" y1="4" x2="60" y2="60">
+            <stop offset="0" stop-color="#2FCB8C"/><stop offset="1" stop-color="#13804C"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="32" fill="url(#mg)"/>
+        <path d="M32 13 L36.2 27.8 L51 32 L36.2 36.2 L32 51 L27.8 36.2 L13 32 L27.8 27.8 Z" fill="#fff"/>
+        <circle cx="47" cy="16" r="2.3" fill="#fff"/>
+      </svg>
+      Clean<span class="lux">Lux</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как проходит уборка</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#pricing">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:+77053268944" class="nav-phone">+7 705 326-89-44</a>
+      <a href="#order" class="btn btn-primary btn-sm">Оставить заявку</a>
+      <button class="nav-burger" id="burger" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#services">Услуги</a>
+  <a href="#process">Как проходит уборка</a>
+  <a href="#portfolio">Портфолио</a>
+  <a href="#pricing">Цены</a>
+  <a href="#contacts">Контакты</a>
+  <div class="mp-cta">
+    <a href="#order" class="btn btn-primary">Оставить заявку</a>
+    <a href="tel:+77053268944" class="btn btn-ghost" style="border-color:rgba(255,255,255,.3);color:#fff;">Позвонить</a>
+  </div>
+</div>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="top">
+  <div class="hero-bg-dot"></div>
+  <div class="sparkle s1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z"/></svg></div>
+  <div class="sparkle s3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z"/></svg></div>
+  <div class="sparkle s4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z"/></svg></div>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal in-view">
+      <span class="eyebrow">Клининговая компания · Нура район, Астана</span>
+      <h1>Уборка,<br>которую видно <em>с первого взгляда</em></h1>
+      <p class="lead">Профессионально убираем квартиры, дома и офисы в Астане. Приезжаем со своим инвентарём и экологичными средствами, работаем аккуратно и оставляем чистоту, которая держится.</p>
+      <div class="hero-cta">
+        <a href="#order" class="btn btn-primary">Рассчитать стоимость</a>
+        <a href="https://wa.me/77053268944" target="_blank" rel="noopener" class="btn btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.9-1.3c1.5.8 3.3 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.3.9.9-3.2-.2-.3C3.6 14.7 3.1 13.4 3.1 12c0-4.9 4-8.9 8.9-8.9s8.9 4 8.9 8.9-4 8.9-8.9 8.9z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-chip">
+          <span class="stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+          </span>
+          5.0 · 22 отзыва на 2ГИС
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal-scale in-view d2">
+      <div class="baw-wrap">
+        <div class="baw-badge"><span class="dot"></span> потяните ползунок</div>
+        <div class="baw-compare" id="bawCompare">
+          <img class="baw-after" src="assets/posle.jpg" alt="Чистая кухня после уборки Clean Lux" loading="eager">
+          <img class="baw-before" id="bawBefore" src="assets/do.png" alt="Кухня до уборки" loading="eager">
+          <span class="baw-tag before">До</span>
+          <span class="baw-tag after">После</span>
+          <div class="baw-handle" id="bawHandle">
+            <div class="baw-knob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="baw-float">
+          <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div><b>Фотоотчёт</b><span>после каждой уборки</span></div>
+        </div>
+      </div>
+      <p class="baw-caption">Наглядно — так меняется пространство после уборки Clean Lux</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= STATS ============================= -->
+<section class="stats">
+  <div class="container stats-row">
+    <div class="stat-item reveal in-view d1"><b data-count="5.0" data-decimal="1">0</b><span>рейтинг компании на 2ГИС</span></div>
+    <div class="stat-item reveal in-view d2"><b data-count="22">0</b><span>отзывов довольных клиентов</span></div>
+    <div class="stat-item reveal in-view d3"><b class="no-count">День в день</b><span>выезд бригады на объект</span></div>
+    <div class="stat-item reveal in-view d4"><b class="no-count">Фото</b><span>отчёт после каждой уборки</span></div>
+  </div>
+</section>
+
+<!-- ============================= SERVICES ============================= -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Услуги</span>
+      <h2>Профессиональная уборка в Астане</h2>
+      <p>Работаем быстро и аккуратно, подстраиваемся под ваш график и выезжаем во все районы города.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal d1">
+        <img src="https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=900&q=75" alt="Влажная уборка" loading="lazy">
+        <div class="svc-body"><span class="svc-price">от 350 ₸/м²</span><h3>Влажная уборка</h3><p>Регулярная поддерживающая уборка квартиры или дома.</p></div>
+      </div>
+      <div class="svc-card reveal d2">
+        <img src="https://images.unsplash.com/photo-1639405069836-f82aa6dcb900?auto=format&fit=crop&w=900&q=75" alt="Генеральная уборка" loading="lazy">
+        <div class="svc-body"><span class="svc-price">от 750 ₸/м²</span><h3>Генеральная уборка</h3><p>Полная уборка «под ключ»: от потолка до плинтусов, включая труднодоступные места.</p></div>
+      </div>
+      <div class="svc-card reveal d3">
+        <img src="https://images.unsplash.com/photo-1754574741164-a41418029cfb?auto=format&fit=crop&w=900&q=75" alt="Уборка после квартирантов" loading="lazy">
+        <div class="svc-body"><span class="svc-price">от 800 ₸/м²</span><h3>После квартирантов</h3><p>Приведём квартиру в порядок после выезда арендаторов — к заселению новых жильцов.</p></div>
+      </div>
+      <div class="svc-card reveal d4">
+        <img src="https://images.unsplash.com/photo-1646592474103-cfd22d1d9e34?auto=format&fit=crop&w=900&q=75" alt="Уборка после ремонта" loading="lazy">
+        <div class="svc-body"><span class="svc-price">от 800–850 ₸/м²</span><h3>Уборка после ремонта</h3><p>Убираем строительную пыль, следы краски и скотча, моем окна и поверхности.</p></div>
+      </div>
+      <div class="svc-card reveal d5">
+        <img src="assets/mebel.jpeg" alt="Химчистка мягкой мебели" loading="lazy">
+        <div class="svc-body"><span class="svc-price">по расчёту</span><h3>Химчистка мягкой мебели</h3><p>Диваны, кресла и стулья — глубокая чистка на дому, профессионально и безопасно.</p></div>
+      </div>
+      <div class="svc-card reveal d6">
+        <img src="assets/matras.jpeg" alt="Химчистка матрасов" loading="lazy">
+        <div class="svc-body"><span class="svc-price">по расчёту</span><h3>Химчистка матрасов</h3><p>Безопасно очищаем матрасы от пятен, пыли и запахов.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= WIDE SERVICE RANGE ============================= -->
+<section class="section-pad" id="objects" style="background:var(--porcelain-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Направления</span>
+      <h2>Широкий спектр наших услуг</h2>
+      <p>От квартиры до производственного цеха — подберём формат уборки под ваш объект.</p>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-card reveal d1">
+        <div class="obj-photo"><img src="https://images.unsplash.com/photo-1737898415581-7dea57a1905b?auto=format&fit=crop&w=800&q=75" alt="Уборка квартир" loading="lazy"></div>
+        <h4>Уборка квартир</h4>
+        <a href="#order" class="btn btn-primary btn-sm obj-btn">Заказать уборку</a>
+      </div>
+      <div class="obj-card reveal d2">
+        <div class="obj-photo"><img src="https://images.unsplash.com/photo-1586982599726-11708daaceca?auto=format&fit=crop&w=800&q=75" alt="Уборка коттеджей и домов" loading="lazy"></div>
+        <h4>Уборка коттеджей и домов</h4>
+        <a href="#order" class="btn btn-primary btn-sm obj-btn">Заказать уборку</a>
+      </div>
+      <div class="obj-card reveal d3">
+        <div class="obj-photo"><img src="https://images.unsplash.com/photo-1758630737900-a28682c5aa69?auto=format&fit=crop&w=800&q=75" alt="Уборка офисов" loading="lazy"></div>
+        <h4>Уборка офисов</h4>
+        <a href="#order" class="btn btn-primary btn-sm obj-btn">Заказать уборку</a>
+      </div>
+      <div class="obj-card reveal d4">
+        <div class="obj-photo"><img src="https://images.unsplash.com/photo-1633550233861-edf516679c90?auto=format&fit=crop&w=800&q=75" alt="Уборка коммерческих помещений" loading="lazy"></div>
+        <h4>Уборка коммерческих помещений</h4>
+        <a href="#order" class="btn btn-primary btn-sm obj-btn">Заказать уборку</a>
+      </div>
+      <div class="obj-card reveal d6">
+        <div class="obj-photo"><img src="https://images.unsplash.com/photo-1775059956734-78ffd2075cec?auto=format&fit=crop&w=800&q=75" alt="Уборка ресторанов и кафе" loading="lazy"></div>
+        <h4>Уборка ресторанов и кафе</h4>
+        <a href="#order" class="btn btn-primary btn-sm obj-btn">Заказать уборку</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PORTFOLIO ============================= -->
+<section class="section-pad" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Портфолио</span>
+      <h2>Наши работы</h2>
+      <p>Реальные фото объектов Clean Lux — до и после уборки.</p>
+    </div>
+   <div class="pf-grid">
+  <div class="pf-item">
+    <div class="pf-photo">
+      <img src="assets/primer.jpeg" alt="Мойка до и после чистки">
+      <span class="pf-label pf-label-before">До</span>
+      <span class="pf-label pf-label-after">После</span>
+    </div>
+  </div>
+
+  <div class="pf-item">
+    <div class="pf-photo">
+      <img src="assets/primer2.jpg" alt="Диван до и после чистки">
+      <span class="pf-label pf-label-before">До</span>
+      <span class="pf-label pf-label-after">После</span>
+    </div>
+  </div>
+
+  <div class="pf-item">
+    <div class="pf-photo">
+      <img src="assets/primer3.jpg" alt="Холодильник до и после чистки">
+      <span class="pf-label pf-label-before">До</span>
+      <span class="pf-label pf-label-after">После</span>
+    </div>
+  </div>
+
+  <div class="pf-item">
+    <div class="pf-photo">
+      <img src="assets/primer4.jpg" alt="Плита до и после чистки">
+      <span class="pf-label pf-label-before">До</span>
+      <span class="pf-label pf-label-after">После</span>
+    </div>
+  </div>
+</div>
+    <p class="gal-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      Больше фото и «до / после» — в хайлайтах нашего <a href="https://www.instagram.com/clean_lux_astana" target="_blank" rel="noopener">Instagram</a>
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================= PROCESS ============================= -->
+<section class="section-pad" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Как проходит уборка</span>
+      <h2>4 шага до результата</h2>
+      <p>Понятный процесс без сюрпризов в стоимости — вы заранее знаете, что и когда будет происходить.</p>
+    </div>
+    <div class="proc-row">
+      <div class="proc-item reveal d1"><div class="pnum">01</div><h4>Заявка</h4><p>Оставляете заявку на сайте, в WhatsApp или звоните напрямую.</p></div>
+      <div class="proc-item reveal d2"><div class="pnum">02</div><h4>Расчёт</h4><p>Уточняем площадь и объём работ, называем итоговую стоимость и время выезда.</p></div>
+      <div class="proc-item reveal d3"><div class="pnum">03</div><h4>Уборка</h4><p>Бригада приезжает со своим инвентарём и экологичными средствами.</p></div>
+      <div class="proc-item reveal d4"><div class="pnum">04</div><h4>Приёмка</h4><p>Проверяете результат вместе с нами и получаете фотоотчёт в WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PRICING ============================= -->
+<section class="section-pad" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Цены</span>
+      <h2>Прозрачная стоимость услуг</h2>
+      <p>Работаем быстро и аккуратно — точную стоимость назовём после уточнения площади и состояния помещения.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal d1"><h4>Влажная уборка</h4><div class="price-num">от 350 ₸ <span>/ м²</span></div><p>Регулярная поддерживающая уборка квартиры или дома.</p></div>
+      <div class="price-card reveal d2"><h4>Генеральная уборка</h4><div class="price-num">от 750 ₸ <span>/ м²</span></div><p>Полная уборка всех поверхностей, включая труднодоступные места.</p></div>
+      <div class="price-card reveal d3"><h4>После квартирантов</h4><div class="price-num">от 800 ₸ <span>/ м²</span></div><p>Приведём квартиру в порядок после выезда арендаторов.</p></div>
+      <div class="price-card reveal d4"><h4>Уборка после ремонта</h4><div class="price-num">от 800–850 ₸ <span>/ м²</span></div><p>Удаление строительной пыли, следов краски, скотча и наклеек.</p></div>
+      <div class="price-card reveal d5"><h4>Химчистка мягкой мебели и матрасов</h4><div class="price-num">По расчёту</div><p>Диваны, кресла и матрасы — профессионально и безопасно, прямо на дому.</p></div>
+    </div>
+    <p class="price-foot">Итоговая стоимость зависит от площади и состояния помещения — уточним при оформлении заявки.</p>
+  </div>
+</section>
+
+<!-- ============================= WHY US ============================= -->
+<section class="section-pad" style="background:var(--porcelain-2);">
+  <div class="container why-grid">
+    <div class="why-photo reveal-scale">
+      <img src="https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=900&q=80" alt="Профессиональная уборка Clean Lux">
+      <div class="why-photo-badge"><b>5.0 ★</b><span>средняя оценка клиентов на 2ГИС</span></div>
+    </div>
+    <div>
+      <div class="section-head reveal" style="margin-bottom:32px;">
+        <span class="eyebrow">Почему Clean Lux</span>
+        <h2>Уборка, за которую не стыдно</h2>
+      </div>
+      <ul class="why-list">
+        <li class="reveal d3"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 3-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><path d="M16 4.5c1.4.4 2.4 1.7 2.4 3.2 0 1.5-1 2.8-2.4 3.2"/><path d="M17.5 14.6c2 .6 3.4 2.5 3.9 5.4"/></svg></div><div><h4>Профессиональные сотрудники</h4><p>Обученная команда с опытом работы на объектах любой сложности.</p></div></li>
+        <li class="reveal d1"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div><h4>Знают нюансы материалов</h4><p>Подбираем подход и средства под тип поверхности и ткани.</p></div></li>
+        <li class="reveal d2"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div><h4>Свой инвентарь</h4><p>Приезжаем полностью готовыми — ничего не нужно предоставлять.</p></div></li>
+                <li class="reveal d2"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M12 9h.01"/></svg></div><div><h4>Современное оборудование</h4><p>Профессиональная техника и химия для любых типов поверхностей.</p></div></li>
+                <li class="reveal d4"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 6 5 9.5 5 13.5A7 7 0 0019 13.5C19 9.5 16 6 12 2z"/></svg></div><div><h4>Безопасная химия</h4><p>Экологичные средства, которые не навредят детям и животным.</p></div></li>
+                <li class="reveal d3"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><div><h4>Внимание к деталям</h4><p>Убираем тщательно, а не для галочки.</p></div></li>
+        <li class="reveal d5"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6z"/></svg></div><div><h4>Гарантия результата</h4><p>Работаем по договору, если что-то не устроит — переделаем бесплатно.</p></div></li>
+        <li class="reveal d6"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><h4>Гибкий график</h4><p>Уберём в удобное для вас время, включая вечер и выходные.</p></div></li>
+        <li class="reveal d1"><div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-11.5A7 7 0 105 9.5C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg></div><div><h4>Выезжаем по всей Астане</h4><p>Работаем во всех районах города.</p></div></li>
+       
+
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ORDER FORM ============================= -->
+<section class="section-pad" id="order">
+  <div class="order-section reveal">
+    <div class="container order-inner">
+      <div class="order-grid">
+        <div class="order-copy">
+          <span class="eyebrow" style="color:var(--emerald-bright);">Оставьте заявку прямо сейчас</span>
+          <h2>Профессиональная уборка в Астане</h2>
+          <p>Заполните форму — мы свяжемся с вами, уточним детали и назовём точную стоимость. Либо напишите нам напрямую в WhatsApp.</p>
+          <ul class="order-perks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Работаем быстро и аккуратно</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Гибкий график — уберём в удобное для вас время</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Выезжаем во все районы Астаны</li>
+          </ul>
+          <div class="order-direct">
+            <a href="tel:+77053268944" class="btn btn-ghost" style="border-color:rgba(255,255,255,.3);color:#fff;">+7 705 326-89-44</a>
+            <a href="https://wa.me/77053268944" target="_blank" rel="noopener" class="btn btn-wa">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.9-1.3c1.5.8 3.3 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.3.9.9-3.2-.2-.3C3.6 14.7 3.1 13.4 3.1 12c0-4.9 4-8.9 8.9-8.9s8.9 4 8.9 8.9-4 8.9-8.9 8.9z"/></svg>
+              Написать в WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <form class="order-form" id="orderForm" novalidate>
+            <div id="formFields">
+              <div class="of-field">
+                <label>Тип объекта</label>
+                <div class="seg" id="segObject">
+                  <button type="button" class="active" data-val="Квартира">Квартира</button>
+                  <button type="button" data-val="Дом">Дом</button>
+                  <button type="button" data-val="Офис">Офис</button>
+                </div>
+              </div>
+              <div class="of-field">
+                <label>Тип уборки</label>
+                <select id="cleanType">
+                  <option>Поддерживающая уборка</option>
+                  <option>Генеральная уборка</option>
+                  <option>Уборка после ремонта</option>
+                  <option>Уборка после квартирантов</option>
+                  <option>Химчистка мягкой мебели</option>
+                  <option>Химчистка матрасов и ковров</option>
+                </select>
+              </div>
+              <div class="of-row">
+                <div class="of-field">
+                  <label>Площадь, м²</label>
+                  <input type="number" id="area" placeholder="Например, 60" min="1">
+                </div>
+                <div class="of-field">
+                  <label>Желаемая дата</label>
+                  <input type="date" id="date">
+                </div>
+              </div>
+              <div class="of-row">
+                <div class="of-field">
+                  <label>Ваше имя</label>
+                  <input type="text" id="name" placeholder="Имя" required>
+                </div>
+                <div class="of-field">
+                  <label>Телефон</label>
+                  <input type="tel" id="phone" placeholder="+7 700 000 00 00" required>
+                </div>
+              </div>
+              <div class="of-field">
+                <label>Комментарий</label>
+                <textarea id="comment" placeholder="Например: два санузла, есть питомец"></textarea>
+              </div>
+
+              <div class="of-field of-consent" id="ofConsent">
+                <label class="consent-label">
+                  <input type="checkbox" id="consent">
+                  <span>Я согласен(на) с <a href="privacy-policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и даю согласие на обработку персональных данных</span>
+                </label>
+                <div class="of-error-msg">Нужно подтвердить согласие, чтобы отправить заявку</div>
+              </div>
+
+              <button type="submit" class="of-submit" id="ofSubmitBtn">
+                <span class="ofs-label">Отправить заявку</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <div class="of-formerr" id="ofFormErr">Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.</div>
+            </div>
+            <div class="of-success" id="ofSuccess">
+              <div class="oc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <h4>Заявка отправлена</h4>
+              <p>Мы получим её и свяжемся с вами в ближайшее время. Если что — можно написать нам на +7 705 326-89-44</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= RATING PLATE ============================= -->
+<section class="section-pad">
+  <div class="container">
+    <div class="rating-plate reveal">
+      <div class="rp-left">
+        <div>
+          <div class="rp-num">5.0</div>
+          <div class="rp-stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.5L21 9.3l-4.7 4.3L17.6 21 12 17.6 6.4 21l1.3-7.4L3 9.3l6.1-.8z"/></svg>
+          </div>
+        </div>
+        <div class="rp-text"><b>22 отзыва клиентов</b><span>Рейтинг подтверждён на 2ГИС</span></div>
+      </div>
+      <a href="https://2gis.kz/astana/search/Clean%20Lux%20клининг" target="_blank" rel="noopener" class="btn btn-ghost">Смотреть отзывы на 2ГИС</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section class="section-pad" id="faq" style="background:var(--porcelain-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Вопросы и ответы</span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q">Сколько стоит уборка квартиры?<span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Стоимость зависит от площади и типа уборки — от 350 ₸/м² для поддерживающей уборки. Точную цену назовём после уточнения деталей в заявке.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Какие средства вы используете?<span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Используем профессиональную бытовую химию и экологичные средства, безопасные для детей и домашних животных. Приезжаем со своим инвентарём.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Нужно ли мне быть дома во время уборки?<span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Не обязательно — можно оставить доступ (ключи, код от домофона) и оставаться на связи по телефону. Многие клиенты уезжают по делам на время уборки.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Как быстро вы можете приехать?<span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Обычно выезжаем в день обращения или на следующий день — зависит от загрузки бригад. Уточним точное время при оформлении заявки.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Что если результат меня не устроит?<span class="plus"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Сообщите нам в течение суток после уборки — бесплатно переделаем участки, которые вызвали вопросы.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="site-footer" id="contacts">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <svg class="mark" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="32" fill="#1FA463"/>
+            <path d="M32 13 L36.2 27.8 L51 32 L36.2 36.2 L32 51 L27.8 36.2 L13 32 L27.8 27.8 Z" fill="#fff"/>
+            <circle cx="47" cy="16" r="2.3" fill="#fff"/>
+          </svg>
+          Clean<span class="lux" style="color:var(--emerald-bright);">Lux</span>
+        </a>
+        <p>Профессиональная уборка квартир, домов и офисов в Астане. Быстро, качественно, с фотоотчётом.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/clean_lux_astana" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://wa.me/77053268944" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.9-1.3c1.5.8 3.3 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.3.9.9-3.2-.2-.3C3.6 14.7 3.1 13.4 3.1 12c0-4.9 4-8.9 8.9-8.9s8.9 4 8.9 8.9-4 8.9-8.9 8.9z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Навигация</h5>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#process">Как проходит уборка</a></li>
+          <li><a href="#portfolio">Портфолио</a></li>
+          <li><a href="#pricing">Цены</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Контакты</h5>
+        <ul>
+          <li><a href="tel:+77053268944">+7 705 326-89-44</a></li>
+          <li><a href="https://wa.me/77053268944" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/clean_lux_astana" target="_blank" rel="noopener">@clean_lux_astana</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Адрес</h5>
+        <ul>
+          <li>ул. Илияс Омаров, 21</li>
+          <li>Нура район, Астана</li>
+          <li><a href="https://2gis.kz/astana/search/Clean%20Lux%20клининг" target="_blank" rel="noopener">Открыть в 2ГИС →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Clean Lux — клининговая компания, Астана</span>
+      <span>Уборка квартир · домов · офисов</span>
+      <span><a href="privacy-policy.html">Политика конфиденциальности</a></span>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+/* ---------- Nav scroll shadow ---------- */
+const nav = document.getElementById('siteNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}, {passive:true});
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+const panel = document.getElementById('mobilePanel');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  panel.classList.toggle('open');
+  nav.classList.toggle('scrolled', panel.classList.contains('open') || window.scrollY > 30);
+});
+panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('active'); panel.classList.remove('open');
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}));
+
+/* ---------- Scroll reveal ---------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+if(!reduceMotion){
+  revealEls.forEach(el => el.classList.remove('in-view'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+    });
+  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(el => io.observe(el));
+}
+
+/* ---------- Counters ---------- */
+function animateCount(el){
+  const target = parseFloat(el.dataset.count);
+  const decimals = parseInt(el.dataset.decimal || '0');
+  const dur = 1400; const start = performance.now();
+  function tick(now){
+    const p = Math.min(1,(now-start)/dur);
+    const eased = 1 - Math.pow(1-p,3);
+    const val = target*eased;
+    el.textContent = decimals ? val.toFixed(decimals) : Math.round(val);
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const counters = document.querySelectorAll('[data-count]');
+const cIo = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); cIo.unobserve(e.target);} });
+},{threshold:.6});
+counters.forEach(c=>cIo.observe(c));
+
+/* ---------- Before / After sliders (generalized: hero + portfolio cards) ---------- */
+function initCompare(compare, autoDemo){
+  const before = compare.querySelector('.baw-before');
+  const handle = compare.querySelector('.baw-handle');
+  function setPos(pct){
+    pct = Math.max(0, Math.min(100, pct));
+    before.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+    handle.style.left = pct + '%';
+  }
+  let dragging = false;
+  function pctFromEvent(e){
+    const rect = compare.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    return (x/rect.width)*100;
+  }
+  compare.addEventListener('pointerdown', (e)=>{ dragging = true; setPos(pctFromEvent(e)); });
+  window.addEventListener('pointermove', (e)=>{ if(dragging) setPos(pctFromEvent(e)); });
+  window.addEventListener('pointerup', ()=> dragging = false);
+
+  if(!reduceMotion && autoDemo){
+    setPos(50);
+    setTimeout(()=>{
+      const seq = [22, 78, 50];
+      let i = 0;
+      const step = () => {
+        if(i>=seq.length) return;
+        before.style.transition = 'clip-path 1.1s cubic-bezier(.16,.84,.44,1)';
+        handle.style.transition = 'left 1.1s cubic-bezier(.16,.84,.44,1)';
+        setPos(seq[i]); i++;
+        setTimeout(step, 1300);
+      };
+      step();
+      setTimeout(()=>{ before.style.transition=''; handle.style.transition=''; }, 5000);
+    }, 900);
+  } else {
+    setPos(50);
+  }
+}
+document.querySelectorAll('.baw-compare').forEach((el, idx) => {
+  initCompare(el, idx === 0); // only the first (hero) auto-demos on load
+});
+
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  function setState(open){
+    if(open){ a.style.maxHeight = a.scrollHeight + 'px'; item.classList.add('open'); }
+    else { a.style.maxHeight = 0; item.classList.remove('open'); }
+  }
+  setState(item.classList.contains('open'));
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{ if(o!==item) setState.call(null,false); o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=0; });
+    setState(!isOpen);
+  });
+  window.addEventListener('resize', ()=>{ if(item.classList.contains('open')) a.style.maxHeight = a.scrollHeight+'px'; });
+});
+
+/* ---------- Order form segmented control ---------- */
+const segObject = document.getElementById('segObject');
+let objectVal = 'Квартира';
+segObject.querySelectorAll('button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    segObject.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); objectVal = btn.dataset.val;
+  });
+});
+
+/* ---------- Order form -> Telegram (через серверный прокси, без утечки токена бота) ---------- */
+const orderForm = document.getElementById('orderForm');
+const consentBox = document.getElementById('consent');
+const ofConsent = document.getElementById('ofConsent');
+const ofSubmitBtn = document.getElementById('ofSubmitBtn');
+const ofFormErr = document.getElementById('ofFormErr');
+const ofsLabel = ofSubmitBtn.querySelector('.ofs-label');
+
+// снимаем подсветку ошибки, как только человек ставит галочку
+consentBox.addEventListener('change', () => {
+  if(consentBox.checked) ofConsent.classList.remove('consent-error');
+});
+
+orderForm.addEventListener('submit', async function(e){
+  e.preventDefault();
+  ofFormErr.classList.remove('show');
+
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const area = document.getElementById('area').value.trim();
+  const date = document.getElementById('date').value;
+  const cleanType = document.getElementById('cleanType').value;
+  const comment = document.getElementById('comment').value.trim();
+  const consent = consentBox.checked;
+
+  let hasError = false;
+  document.getElementById('name').style.borderColor = name ? '' : '#d64545';
+  document.getElementById('phone').style.borderColor = phone ? '' : '#d64545';
+  if(!name || !phone) hasError = true;
+
+  // без согласия на политику конфиденциальности заявка не отправляется
+  if(!consent){
+    ofConsent.classList.add('consent-error');
+    hasError = true;
+  } else {
+    ofConsent.classList.remove('consent-error');
+  }
+
+  if(hasError) return;
+
+  ofSubmitBtn.disabled = true;
+  ofsLabel.textContent = 'Отправляем...';
+
+  try {
+    const resp = await fetch('/api/send-to-telegram', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        object: objectVal, cleanType, area, date, name, phone, comment, consent
+      })
+    });
+
+    if(!resp.ok) throw new Error('request failed');
+    const result = await resp.json().catch(()=>({ok:true}));
+    if(result && result.ok === false) throw new Error('server rejected');
+
+    document.getElementById('formFields').style.display = 'none';
+    document.getElementById('ofSuccess').classList.add('show');
+  } catch(err){
+    ofFormErr.classList.add('show');
+    ofSubmitBtn.disabled = false;
+    ofsLabel.textContent = 'Отправить заявку';
+  }
+});
+</script>
+</body>
+</html>

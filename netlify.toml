@@ -1,0 +1,11 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Красивый путь /api/send-to-telegram вместо /.netlify/functions/send-to-telegram —
+# так в сетевых запросах браузера не видно, что это именно Netlify Function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
