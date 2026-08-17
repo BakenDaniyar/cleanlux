@@ -6,7 +6,7 @@
 // JS-код страницы или сетевые запросы, видимые в DevTools пользователя.
 // Браузер видит только запрос к /api/send-to-telegram с данными формы —
 // без токена и без chat_id.
-
+//
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ ok: false, error: 'Method not allowed' }) };
